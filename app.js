@@ -163,6 +163,8 @@ function openEditorDialog(initialLatex = null) {
 
   // Construct absolute dialog URL (hosted alongside index.html)
   const dialogUrl = new URL('editor.html', window.location.href);
+  // A unique address stops Word reopening an outdated cached copy of the editor
+  dialogUrl.searchParams.set('t', Date.now());
   if (initialLatex) {
     dialogUrl.searchParams.set('latex', encodeURIComponent(initialLatex));
   }
