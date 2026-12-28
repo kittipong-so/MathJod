@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>MathType Hub</title>
+  <title>MathJod Hub</title>
 
   <!-- Office JavaScript API -->
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
@@ -13,7 +13,33 @@
   <script>
     window.MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        // Report bad LaTeX as an error instead of drawing it in red in the document
+        packages: { '[-]': ['noerrors', 'noundefined'] },
+        // Commands the MathLive editor produces that MathJax does not define
+        macros: {
+          placeholder: ['{\\square}', 1],
+          differentialD: '{\\mathrm{d}}',
+          capitalDifferentialD: '{\\mathrm{D}}',
+          exponentialE: '{\\mathrm{e}}',
+          imaginaryI: '{\\mathrm{i}}',
+          imaginaryJ: '{\\mathrm{j}}',
+          bm: ['{\\boldsymbol{#1}}', 1],
+          degree: '{^\\circ}',
+          doubleprime: '{\\prime\\prime}',
+          questeq: '\\mathrel{\\overset{?}{=}}',
+          coloneq: '\\mathrel{:=}',
+          Colon: '\\mathrel{::}',
+          slash: '/',
+          twoheadrightarrowtail: '\\mathrel{\\rightarrowtail\\!\\!\\!\\!\\!\\twoheadrightarrow}',
+          mleft: '\\left',
+          mright: '\\right',
+          N: '{\\mathbb{N}}',
+          Z: '{\\mathbb{Z}}',
+          Q: '{\\mathbb{Q}}',
+          R: '{\\mathbb{R}}',
+          C: '{\\mathbb{C}}'
+        }
       },
       svg: {
         fontCache: 'local'
@@ -23,7 +49,7 @@
       }
     };
   </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 
   <style>
     :root {
@@ -173,6 +199,7 @@
       margin-top: 8px;
       max-height: 90px;
       overflow-y: auto;
+      overflow-x: auto;
       font-family: 'Consolas', monospace;
       font-size: 12px;
       color: #004e8c;
@@ -357,7 +384,8 @@
   <details class="info-card">
     <summary>How MathJod Workflow Works</summary>
     <ol>
-      <li>Click <b>New Equation</b> to open the interactive MathLive editor dialog.</li>
+      <li>Click <b>New Equation</b> and type. For example, <b>/</b> makes a fraction, <b>sqrt</b> a root and <b>pi</b> becomes π.</li>
+      <li>Can't find a symbol? Press <b>Ctrl+K</b> and describe it, like "integral" or "not equal". <b>Ctrl+Enter</b> inserts the equation.</li>
       <li>When inserted, the equation is rendered into a crisp picture object with its LaTeX source invisibly saved in the image's Alt Text.</li>
       <li>To edit later, simply click the equation image in Word: the <b>Edit Math</b> button will automatically activate!</li>
     </ol>
