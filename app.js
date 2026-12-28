@@ -74,10 +74,10 @@ function updateSelectionUI(latex = null) {
     selectionCard.className = 'selection-card active';
     selectionPill.className = 'selection-pill active';
     selectionPill.textContent = 'Equation Selected';
-    selectionDesc.textContent = 'Found editable MathType equation in document:';
+    selectionDesc.textContent = 'Click Edit Math to change this equation:';
 
-    selectedEquationBox.textContent = latex;
     selectedEquationBox.style.display = 'block';
+    previewSelectedEquation(latex);
   } else {
     selectedEquationLatex = null;
     btnEditMath.disabled = true;
@@ -91,6 +91,21 @@ function updateSelectionUI(latex = null) {
     selectedEquationBox.textContent = '';
     selectedEquationBox.style.display = 'none';
   }
+}
+
+/**
+ * Draw the selected equation in the hub, falling back to its LaTeX source
+ */
+async function previewSelectedEquation(latex) {
+  selectedEquationBox.textContent = latex;
+  try {
+    await ensureMathJaxReady();
+    const node = await window.MathJax.tex2svgPromise(latex, { display: false });
+    // The selection may have changed while rendering
+    if (selectedEquationLatex === latex && !node.querySelector('[data-mjx-error]')) {
+      selectedEquationBox.replaceChildren(node);
+    }
+  } catch (_) {}
 }
 
 /**
@@ -298,6 +313,9 @@ async function renderLatexToBase64Png(latex) {
 
   // Generate vector SVG node from LaTeX
   const container = await window.MathJax.tex2svgPromise(latex, { display: true });
+  const texError = container.querySelector('[data-mjx-error]');
+  if (texError) throw new Error(`This equation could not be drawn (${texError.getAttribute('data-mjx-error')}).`);
+
   const svg = container.querySelector('svg');
   if (!svg) throw new Error('Could not render SVG from LaTeX expression.');
 
@@ -423,7 +441,14 @@ async function processAndInsertEquation(latex) {
     }
   } catch (err) {
     console.error('Failed to process and insert equation:', err);
-    showStatus(`Failed: ${err.message || 'Unknown error'}`, 'error', 6000);
+    // Keep the work: the editor restores this draft the next time it opens
+    let kept = false;
+    try {
+      localStorage.setItem('mathjod_draft', JSON.stringify(latex));
+      kept = true;
+    } catch (_) {}
+    const hint = kept ? ' Click New Equation to get your equation back.' : '';
+    showStatus(`Failed: ${err.message || 'Unknown error'}${hint}`, 'error', 12000);
   }
 }
 

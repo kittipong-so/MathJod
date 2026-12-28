@@ -19,9 +19,24 @@ mathtype_clone/
 ├── index.html         # Task Pane Hub UI (selection status, Edit Math & New Equation)
 ├── app.js             # Hub logic, selection listener, MathJax/Canvas rasterizer & Word API
 ├── editor.html        # Floating Dialog with MathLive interactive visual math editor
+├── editor.js          # Editor logic: search, toolbar, recent equations, draft recovery
+├── catalog.js         # Symbols, structures and ready-made formulas (add your own here)
 ├── assets/            # Add-in ribbon icons (16x16, 32x32, 80x80)
 └── README.md          # Documentation
 ```
+
+---
+
+## ⌨️ Typing Equations
+
+| Type | Get | | Press | To |
+|---|---|---|---|---|
+| `/` `^` `_` | fraction, power, subscript | | `Tab` | go to the next empty box |
+| `sqrt` `sum` `int` `lim` | √ ∑ ∫ lim | | `Ctrl+K` | find a symbol by name |
+| `pi` `theta` `oo` | π θ ∞ | | `Ctrl+Enter` | insert into the document |
+| `<=` `!=` `+-` `->` | ≤ ≠ ± → | | `Esc` | close (asks again if there are changes) |
+
+Select part of an equation before clicking a toolbar button to wrap it, for example in a root or a fraction.
 
 ---
 
